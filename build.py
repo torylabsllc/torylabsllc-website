@@ -10,14 +10,27 @@ if measurement and not re.fullmatch(r'G-[A-Z0-9]{6,20}',measurement):
  raise ValueError('Invalid GA4 measurement ID')
 analytics=f"""<script async src="https://www.googletagmanager.com/gtag/js?id={measurement}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{measurement}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>""" if measurement else ''
-descriptions={}
+descriptions={
+'roomboards':'Explore Room Boards AI, a Tory Labs project for redesigning a room from a photo, choosing an interior style and discovering real furniture.',
+'furnishavenue':'Discover Furnish Avenue, a Tory Labs furniture marketplace for comparing home furnishings, lighting and decor across retailers.',
+'browser':'Discover the Tory Labs Private Browser project for separate browsing profiles and clearer connection privacy information.',
+'coverlab':'Discover CoverLab AI, a Tory Labs project for exploring single and album cover art ideas.',
+'web-engine':'Explore Web Engine, a Tory Labs website design project for businesses that want a clearer, more useful online presence.',
+'gifts':'Discover Animated Gifts, a Tory Labs digital gifting project for personal gift card surprises.'
+}
+related_resources={
+'roomboards':'<p>Planning your next makeover? Explore practical <a href="https://roomboardsai.com/design-guides/">room design guides from Room Boards AI</a>.</p>',
+'furnishavenue':'<p>Before you shop, explore <a href="https://furnishavenue.com/guides/">furniture buying guides from Furnish Avenue</a>.</p>'
+}
 def page(title,desc,body,slug=''):
  canonical=base+'/'+(slug+'/' if slug else '')
  org={'@type':'Organization','@id':base+'/#studio','name':'Tory Labs','legalName':'Tory Labs LLC','url':base+'/','logo':base+'/beaker.png'}
  site={'@type':'WebSite','@id':base+'/#website','name':'Tory Labs','url':base+'/','publisher':{'@id':org['@id']}}
- info={'@type':'WebPage','name':html.unescape(title),'description':html.unescape(desc),'url':canonical,'isPartOf':{'@id':site['@id']}}
+ info={'@type':'WebPage','name':html.unescape(title),'description':html.unescape(desc),'url':canonical,'isPartOf':{'@id':site['@id']},'publisher':{'@id':org['@id']}}
  graph=[org,site,info]
  if slug:
+  if url:
+   info['about']={'@type':'Thing','name':html.unescape(name),'url':html.unescape(url)}
   graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Tory Labs','item':base+'/'},{'@type':'ListItem','position':2,'name':html.unescape(name),'item':canonical}]})
  structured=json.dumps({'@context':'https://schema.org','@graph':graph}).replace('<',r'\u003c')
  return f"""<!doctype html><html lang="en"><head>
@@ -44,7 +57,7 @@ for i,row in enumerate(items):
  cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p></a>'
  cta=f'<a class=cta href="{url}">Visit {name}</a>' if url else f'<a class=cta href="{mail}?subject={slug}">Ask about this project</a>'
  nxt=items[(i+1)%len(items)]
- body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{cta}</div>{art}</article><section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
+ body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article><section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
 (D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Furnish Avenue and new projects in browser privacy, cover art and digital gifting from Minnesota software studio Tory Labs.',f'''<div class=hero><canvas aria-hidden=true></canvas><section><div class=meta>Independent software studio</div><h1>TORY LABS<b>.</b></h1><p>We’re a Minnesota studio building apps for home design, online privacy and creative projects.</p></section></div>
