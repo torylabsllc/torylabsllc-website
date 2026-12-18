@@ -10,13 +10,7 @@ if measurement and not re.fullmatch(r'G-[A-Z0-9]{6,20}',measurement):
  raise ValueError('Invalid GA4 measurement ID')
 analytics=f"""<script async src="https://www.googletagmanager.com/gtag/js?id={measurement}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{measurement}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>""" if measurement else ''
-descriptions={
-'roomboards':'Upload a room photo to Room Boards AI, try a new interior design style and shop for furniture and decor that fit your space.',
-'furnishavenue':'Browse furniture across brands with Furnish Avenue. Compare styles and prices in one marketplace and shop directly with retailers.',
-'browser':'Explore the Tory Labs Private Browser project for separate browsing sessions, IP address checks and privacy settings for each workspace.',
-'coverlab':'Meet CoverLab AI, a tool in development for musicians who want to explore album cover art ideas from the mood of a song or release.',
-'web-engine':'See how Tory Labs uses Web Engine to draft business website redesigns and preview changes to layouts, images and copy.',
-'gifts':'Explore an animated gift card experience in development at Tory Labs, with digital wrapping paper, personal notes and a surprise reveal.'}
+descriptions={}
 def page(title,desc,body,slug=''):
  canonical=base+'/'+(slug+'/' if slug else '')
  org={'@type':'Organization','@id':base+'/#studio','name':'Tory Labs','legalName':'Tory Labs LLC','url':base+'/','logo':base+'/beaker.png'}
@@ -40,7 +34,7 @@ def page(title,desc,body,slug=''):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/style.css">{analytics}</head><body>
-<header><nav><a class=brand href="/">{logo}TORY LABS</a><a href="/#projects">Projects</a><a class=contact href="{mail}">Get in touch</a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="{mail}">torylabsllc@gmail.com</a></footer></body></html>"""
+<header><nav><a class=brand href="/">{logo}TORY LABS LLC</a><a href="/#projects">Projects</a><a class=contact href="{mail}">Get in touch</a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="mailto:t@roomboardsai.com">t@roomboardsai.com</a></footer></body></html>"""
 cards=''
 for i,row in enumerate(items):
  slug,name,kind,brief,detail,url,bg,ink,path=map(html.escape,row)
