@@ -3,3 +3,19 @@
 .brand{font-weight:800;letter-spacing:-.045em;white-space:nowrap}.hero h1{font-size:min(8.5vw,130px);letter-spacing:-.07em}
 @media(max-width:740px){.hero h1{font-size:14.6vw}.brand{font-size:17px;gap:4px}.brand img{width:28px;height:28px}nav{gap:10px}}
 @media(max-width:410px){nav>a:nth-child(2){display:none}}
+
+/* Tory Labs project identity */
+.art.logo-art{background:#070706;border:1px solid #2a2a2a;box-sizing:border-box}
+.art.logo-art:before{display:none}
+.project-mark{display:block;aspect-ratio:1;width:52%;background-image:url('/project-logos.webp');background-size:300% 200%;background-position:var(--logo-x) var(--logo-y);background-repeat:no-repeat;transition:transform .3s}
+.card:hover .project-mark{transform:scale(1.035)}
+article .project-mark{width:72%}
+.card .partner-summary{font-size:.85em;color:#b6b6b6;margin-top:.65em}
+.partner-section{padding:32px 0;border-bottom:1px solid #28292b}
+.partner-section h2{font-size:clamp(24px,3vw,34px);margin:0 0 12px}
+.partner-section p{color:#b6b6b6;line-height:1.55;max-width:680px}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;list-style:none;margin:24px 0 0;padding:0}
+.partner-grid li{display:flex;align-items:center;justify-content:center;text-align:center;min-height:55px;padding:12px;border:1px solid #2a2a2a;border-radius:10px;font-size:15px;font-weight:650;background:#111}
+@media(max-width:740px){article .project-mark{width:52%}.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.partner-grid li{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.project-mark{transition:none}.card:hover .project-mark{transform:none}}
+

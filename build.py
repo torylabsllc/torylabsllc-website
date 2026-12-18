@@ -48,16 +48,20 @@ def page(title,desc,body,slug=''):
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/style.css">{analytics}</head><body>
 <header><nav><a class=brand href="/">{logo}TORY LABS LLC</a><a href="/#projects">Projects</a><a class=contact href="{mail}">Get in touch</a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="mailto:t@roomboardsai.com">t@roomboardsai.com</a></footer></body></html>"""
+partner_brands=["Ashley Furniture","TOV Furniture","ARIEL Bath","Decorbites","Balarugs","SICOTAS","Sleep Zone","Tribesigns","SUNJOY"]
+partner_section='<section class="partner-section"><h2>Retail affiliate partners</h2><p>Room Boards AI has approved affiliate relationships with these brands. Product selection varies by catalog and availability.</p><ul class="partner-grid">'+''.join('<li>'+html.escape(brand)+'</li>' for brand in partner_brands)+'</ul></section>'
 cards=''
 for i,row in enumerate(items):
  slug,name,kind,brief,detail,url,bg,ink,path=map(html.escape,row)
  assert re.fullmatch('[a-z0-9-]+',slug)
- art=f'<div class=art style="--bg:#{bg};--ink:#{ink}"><svg aria-hidden=true viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="{path}"/></svg></div>'
+ art=f'<div class="art logo-art"><span aria-hidden="true" class="project-mark" style="--logo-x:{(i%3)*50}%;--logo-y:{(i//3)*100}%"></span></div>'
  status='<small class=live>Live</small>' if url else '<small>In development</small>'
- cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p></a>'
+ partner_summary='<p class="partner-summary">9 approved retail affiliates, including Ashley Furniture &amp; TOV Furniture.</p>' if slug=='roomboards' else ''
+ cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p>{partner_summary}</a>'
  cta=f'<a class=cta href="{url}">Visit {name}</a>' if url else f'<a class=cta href="{mail}?subject={slug}">Ask about this project</a>'
+ partners=partner_section if slug=='roomboards' else ''
  nxt=items[(i+1)%len(items)]
- body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article><section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
+ body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
 (D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Furnish Avenue and new projects in browser privacy, cover art and digital gifting from Minnesota software studio Tory Labs.',f'''<div class=hero><canvas aria-hidden=true></canvas><section><div class=meta>Independent software studio</div><h1>TORY LABS<b>.</b></h1><p>We’re a Minnesota studio building apps for home design, online privacy and creative projects.</p></section></div>
@@ -65,3 +69,4 @@ for i,row in enumerate(items):
 urls=[base+'/']+[base+'/'+row[0]+'/' for row in items]
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
+
