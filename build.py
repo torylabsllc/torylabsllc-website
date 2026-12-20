@@ -50,6 +50,39 @@ def page(title,desc,body,slug=''):
 <header><nav><a class=brand href="/">{logo}TORY LABS LLC</a><a href="/#projects">Projects</a><a class=contact href="{mail}">Get in touch</a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="mailto:t@roomboardsai.com">t@roomboardsai.com</a></footer></body></html>"""
 partner_brands=["Ashley Furniture","TOV Furniture","ARIEL Bath","Decorbites","Balarugs","SICOTAS","Sleep Zone","Tribesigns","SUNJOY"]
 partner_section='<section class="partner-section"><h2>Retail affiliate partners</h2><p>Room Boards AI has approved affiliate relationships with these brands. Product selection varies by catalog and availability.</p><ul class="partner-grid">'+''.join('<li>'+html.escape(brand)+'</li>' for brand in partner_brands)+'</ul></section>'
+web_engine_examples = """
+<section class="engine-examples" aria-labelledby="engine-examples-title">
+  <div class="engine-example-intro">
+    <h2 id="engine-examples-title">Web Engine in action</h2>
+    <p>Discover candidate businesses, review opportunities and prepare tailored website redesign proposals with a human in control.</p>
+  </div>
+  <div class="engine-example-grid">
+    <figure class="engine-example-card">
+      <h3>Business discovery</h3>
+      <p>Results from an actual source-growth run.</p>
+      <dl class="engine-example-stats">
+        <div><dt>New candidates</dt><dd>253</dd></div>
+        <div><dt>Datasets discovered</dt><dd>4</dd></div>
+        <div><dt>Total candidates</dt><dd>6,209</dd></div>
+      </dl>
+      <div class="engine-example-image"><img src="/web-engine/source-growth.png" width="582" height="57" alt="Web Engine source growth status: 253 new business candidates, 4 new datasets discovered and 6209 total candidates." loading="lazy" decoding="async"></div>
+      <figcaption>Captured from the Web Engine on December 20, 2026. Candidates require review; they are not verified leads or sales.</figcaption>
+    </figure>
+    <figure class="engine-example-card">
+      <h3>Website redesign &amp; proposal</h3>
+      <p>Review a tailored website concept alongside a personalized draft email before approving any outreach.</p>
+      <div class="engine-example-image engine-example-image--proposal"><img src="/web-engine/proposal-redacted.webp" width="964" height="538" alt="Actual Web Engine redesign review showing a proposed website and personalized proposal email with identifying business details redacted." loading="lazy" decoding="async"></div>
+      <figcaption>Illustrative website proposal, not a live client website. Business-identifying details have been redacted.</figcaption>
+    </figure>
+    <figure class="engine-example-card">
+      <h3>Approved proposal submission</h3>
+      <p>After review and manual approval, the engine displays the email provider's submission status.</p>
+      <div class="engine-example-image engine-example-image--gmail"><img src="/web-engine/gmail-accepted.webp" width="408" height="205" alt="Web Engine status confirming that Gmail accepted the message and delivery is not guaranteed." loading="lazy" decoding="async"></div>
+      <figcaption>Gmail accepted the message. This does not guarantee delivery or a response.</figcaption>
+    </figure>
+  </div>
+</section>
+"""
 cards=''
 for i,row in enumerate(items):
  slug,name,kind,brief,detail,url,bg,ink,path=map(html.escape,row)
@@ -59,7 +92,7 @@ for i,row in enumerate(items):
  partner_summary='<p class="partner-summary">9 approved retail affiliates, including Ashley Furniture &amp; TOV Furniture.</p>' if slug=='roomboards' else ''
  cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p>{partner_summary}</a>'
  cta=f'<a class=cta href="{url}">Visit {name}</a>' if url else f'<a class=cta href="{mail}?subject={slug}">Ask about this project</a>'
- partners=partner_section if slug=='roomboards' else ''
+ partners=partner_section if slug=='roomboards' else web_engine_examples if slug=='web-engine' else ''
  nxt=items[(i+1)%len(items)]
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
@@ -69,4 +102,5 @@ for i,row in enumerate(items):
 urls=[base+'/']+[base+'/'+row[0]+'/' for row in items]
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
+
 
