@@ -83,11 +83,18 @@ web_engine_examples = """
   </div>
 </section>
 """
+accents={
+ 'stem-isolation-lab':'M9 46Q9 41 15 41T21 46V54Q21 59 15 59T9 54Z M26 35Q26 29 32 29T38 35V65Q38 71 32 71T26 65Z M80 46Q80 41 86 41T92 46V54Q92 59 86 59T80 54Z',
+ 'website-audit-lab':'M20 15H80Q91 15 91 26V74Q91 85 80 85H20Q9 85 9 74V26Q9 15 20 15Z M19 26V74H81V26Z',
+ 'eberly-paint':'M80 27H91V53L49 62V69H41V56L84 47V35H80Z M21 25H53V29H21Z'
+}
 cards=''
 for i,row in enumerate(items):
  slug,name,kind,brief,detail,url,bg,ink,path=map(html.escape,row)
  assert re.fullmatch('[a-z0-9-]+',slug)
  art=f'<div class="art logo-art"><span aria-hidden="true" class="project-mark" style="--logo-x:{(i%3)*50}%;--logo-y:{(i//3)*100}%"></span></div>'
+ if slug in accents:
+  art=f'<div class="art logo-art"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:36%"><path fill="#{ink}" d="{path}"/><path fill="#{bg}" fill-rule="evenodd" d="{accents[slug]}"/></svg></div>'
  status='<small class=live>Live</small>' if url else '<small>In development</small>'
  partner_summary='<p class="partner-summary">9 approved retail affiliates, including Ashley Furniture &amp; TOV Furniture.</p>' if slug=='roomboards' else ''
  cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p>{partner_summary}</a>'
@@ -97,10 +104,8 @@ for i,row in enumerate(items):
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
-(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Furnish Avenue and new projects in browser privacy, cover art and digital gifting from Minnesota software studio Tory Labs.',f'''<div class=hero><canvas aria-hidden=true></canvas><section><div class=meta>Independent software studio</div><h1>TORY LABS<b>.</b></h1><p>We’re a Minnesota studio building apps for home design, online privacy and creative projects.</p></section></div>
+(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Stem Isolation Lab, Website Audit Lab and client websites built by Tory Labs, an independent software studio in Minnesota.',f'''<div class=hero><canvas aria-hidden=true></canvas><section><div class=meta>Independent software studio</div><h1>TORY LABS<b>.</b></h1><p>We’re a Minnesota studio building websites and apps for home design, music and online privacy.</p></section></div>
 <section id=projects><div class=bar><h2>Projects</h2><div role=group aria-label="Filter projects"><button aria-pressed=true>All</button><button aria-pressed=false>Live</button><button aria-pressed=false>In development</button></div></div><div class=grid>{cards}</div></section><script src="/home.js"></script>'''))
 urls=[base+'/']+[base+'/'+row[0]+'/' for row in items]
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
-
-
