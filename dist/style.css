@@ -39,3 +39,78 @@ article .project-mark{width:72%}
 .engine-example-card>p{margin-bottom:18px}
 .engine-example-card figcaption{margin-top:12px;color:#a5a8ab;font-size:13px;line-height:1.55}
 @media(max-width:540px){.engine-example-stats{gap:7px}.engine-example-stats div{padding:10px 7px}.engine-example-stats dt{font-size:11px;min-height:30px}.engine-example-stats dd{font-size:clamp(23px,6.5vw,34px)}}
+
+/* Studio navigation */
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{background:#020204;--lime:#9bbaff;--aurora:linear-gradient(110deg,#0c89db,#7354be);-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:8;border:0;background:linear-gradient(#020207c9,transparent)}
+nav{height:84px;position:relative}
+.brand{letter-spacing:-1.25px;font-size:26px;gap:6px}
+.brand img{filter:grayscale(1) brightness(2)}
+details{position:absolute;left:50%;transform:translateX(-50%)}
+summary{display:none}
+.menu,.bar div,summary{padding:4px;background:#18182080;border:1px solid #ffffff18;border-radius:15px;backdrop-filter:blur(22px)}
+.menu{display:flex}
+.menu a{padding:10px 17px;border-radius:10px;transition:background .25s}
+.menu a:hover,.menu a:focus-visible{background:#ffffff14;color:white}
+.contact,.cta{background:var(--aurora);color:white;border-radius:13px;border:1px solid #ffffff26;transition:filter .25s,transform .25s}
+.cta{padding:17px 26px;border-radius:50px;font-weight:600}
+.cta span{margin-left:12px;font-size:21px;line-height:14px}
+.contact:hover,.cta:hover{background:var(--aurora);color:white;filter:brightness(1.25);transform:translateY(-3px)}
+/* Optical glass */
+.hero{margin-top:-84px;min-height:max(680px,100svh);display:grid;place-items:center;text-align:center;border:0;background:radial-gradient(ellipse at 8% 23%,#00345288,transparent 48%),radial-gradient(ellipse at 88% 71%,#36185282,transparent 47%)}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 78%,#020204);z-index:-1}
+.orb,.orb i{position:absolute;inset:0;margin:auto;border-radius:50%}
+.orb{z-index:-2;width:min(78vw,108vh);aspect-ratio:1;top:10%;background:radial-gradient(circle at 50% 50%,#02030b 21%,#010209aa 50%,transparent 69%,#aaaaff12 70.5%);box-shadow:inset 10px 5px 65px #68bfff22,inset -16px -30px 60px #9775fa26,0 0 65px #7369dd14}
+.orb i{background:conic-gradient(from 0deg,transparent 3%,#b3ceff 11%,#5364f2 14%,transparent 23%,#944aff 30%,#ffc7ff 39%,transparent 52%,#1745a8 60%,transparent 67%,#007dff 75%,#a3eeff 84%,#2762af 87%,transparent 98%);mask:radial-gradient(closest-side,transparent 73%,#0001 87%,#0004 97%,#000 99.8%);animation:turn 36s linear infinite}
+.orb i:nth-child(2){inset:2% -1% 1% 4%;opacity:.56;mask:radial-gradient(closest-side,transparent 82%,#0002 96%,#000 100%);animation:turn 28s linear infinite reverse}
+.orb i:nth-child(3){inset:6% 2% 0 -2%;opacity:.45;animation-duration:52s;mask:radial-gradient(closest-side,transparent 75%,#0003 93%,#000a 99.9%)}
+@keyframes turn{to{transform:rotate(360deg)}}
+.hero section{padding:105px 0 75px;width:96%}
+.hero h1,#contact h2,#studio h2,.bar h2{letter-spacing:-.062em;font-weight:600;line-height:1.06;font-size:clamp(42px,6.15vw,103px);margin:0;background:linear-gradient(120deg,#9ca8c1 8%,white 40%,white 55%,#9b91bc 89%);background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(108deg,#78d6ff,#a7baff 51%,#cea1ff);background-clip:text}
+.hero p,#contact p{margin:26px auto 34px;max-width:510px;font-size:19px;color:#d0d1df;letter-spacing:-.35px;text-wrap:balance}
+.down{position:absolute;bottom:30px;font-size:24px;padding:9px 14px;color:#c2c3d2}
+#studio{position:relative;display:grid;place-items:center;text-align:center;min-height:85svh;isolation:isolate;overflow:hidden;width:100%}
+.tunnel{position:absolute;width:min(96vw,820px);aspect-ratio:1;z-index:-1}
+.tunnel i{position:absolute;inset:0;border-radius:24%;border:2px solid #4779c6;border-right-color:#9977da;box-shadow:0 0 14px #346def77,inset 0 0 11px #4063bd66}
+#studio:after{content:'';position:absolute;inset:0;background:linear-gradient(#020204,transparent 32% 68%,#020204),radial-gradient(ellipse closest-side,#020204 25%,#020204e8 52%,#02020455 86%);z-index:-1}
+#studio p{font-size:clamp(17px,2vw,24px);letter-spacing:-.45px;max-width:min(86vw,590px);margin:24px auto;color:#c7c7d4}
+#studio a{color:#aac9ff}
+#studio h2,.bar h2,#contact h2{font-size:clamp(40px,5vw,76px)}
+#projects{padding:90px 0}
+.bar{margin-bottom:46px}
+button{border-radius:11px}
+button[aria-pressed=true]{background:var(--aurora);color:white}
+.card{transition:transform .35s}
+.card:hover{transform:translateY(-6px);color:white}
+.logo-art{background:radial-gradient(ellipse at 50% 110%,#201932,transparent 70%),linear-gradient(145deg,#121620,#040406 75%);border-radius:24px;border-color:#ffffff1c}
+.card:hover .art{border-color:#878aff80}
+.project-mark{mix-blend-mode:screen}
+#contact{text-align:center;padding:115px 0;background:radial-gradient(ellipse at 50% 115%,#40236688,transparent 70%)}
+article h1{overflow-wrap:anywhere}
+@media(max-width:740px){
+ nav{height:70px;gap:10px;width:92%}
+ .brand{font-size:21px}
+ .contact{font-size:13px;padding:10px}
+ details{position:static;transform:none;order:3}
+ summary{display:block;padding:10px;cursor:pointer;border-radius:12px}
+ summary::-webkit-details-marker{display:none}
+ .menu{position:absolute;top:64px;right:0;flex-direction:column;width:190px;background:#10101bf5}
+ .hero{margin-top:-70px;min-height:max(590px,100svh)}
+ .hero h1{font-size:9.7vw}
+ .hero p{font-size:17px;max-width:83%}
+ .orb{width:124vw;top:4%}
+ #studio{min-height:650px}
+ #studio:after{background:radial-gradient(ellipse closest-side,#020204 30%,#020204cf 80%,#02020466)}
+ .tunnel{width:135vw}
+ #projects{padding:55px 0}
+ .bar{margin-bottom:28px}
+ button{padding:10px 12px}
+}
+@media(max-width:355px){.brand img{display:none}nav{gap:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.orb i{animation:none}*{transition:none!important}.orb,.tunnel{transform:none!important;translate:none!important}}
+@media(min-width:741px) and (max-width:920px){.menu a{padding:10px}.brand{font-size:21px}.contact{padding:11px}}
+.tunnel{filter:brightness(1.8)}
+.card .project-mark{mask:linear-gradient(black,black);clip-path:inset(8% round 24%)}
+@media(min-width:741px){details:not([open])>.menu{display:flex}}
