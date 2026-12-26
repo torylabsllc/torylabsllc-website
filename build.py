@@ -22,7 +22,10 @@ related_resources={
 'roomboards':'<p>Planning your next makeover? Explore practical <a href="https://roomboardsai.com/design-guides/">room design guides from Room Boards AI</a>.</p>',
 'furnishavenue':'<p>Before you shop, explore <a href="https://furnishavenue.com/guides/">furniture buying guides from Furnish Avenue</a>.</p>'
 }
+covers={'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
+sprite_order=['roomboards','furnishavenue','browser','coverlab','web-engine','gifts']
 def page(title,desc,body,slug=''):
+ image,alt=covers.get(slug,('tory-labs.png','Tory Labs, independent software studio in Minnesota'))
  canonical=base+'/'+(slug+'/' if slug else '')
  org={'@type':'Organization','@id':base+'/#studio','name':'Tory Labs','legalName':'Tory Labs LLC','url':base+'/','logo':base+'/beaker.png'}
  site={'@type':'WebSite','@id':base+'/#website','name':'Tory Labs','url':base+'/','publisher':{'@id':org['@id']}}
@@ -42,8 +45,8 @@ def page(title,desc,body,slug=''):
 <meta name="theme-color" content="#030306">
 <meta property="og:site_name" content="Tory Labs"><meta property="og:type" content="website">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:url" content="{canonical}"><meta property="og:image" content="{base}/tory-labs.png">
-<meta property="og:image:alt" content="Tory Labs, independent software studio in Minnesota">
+<meta property="og:url" content="{canonical}"><meta property="og:image" content="{base}/{image}">
+<meta property="og:image:alt" content="{alt}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/style.css">{analytics}</head><body>
@@ -94,8 +97,12 @@ cards=''
 for i,row in enumerate(items):
  slug,name,kind,brief,detail,url,bg,ink,path=map(html.escape,row)
  assert re.fullmatch('[a-z0-9-]+',slug)
- art=f'<div class="art logo-art"><span aria-hidden="true" class="project-mark" style="--logo-x:{(i%3)*50}%;--logo-y:{(i//3)*100}%"></span></div>'
- if slug in accents:
+ offset=sprite_order.index(slug) if slug in sprite_order else i
+ art=f'<div class="art logo-art"><span aria-hidden="true" class="project-mark" style="--logo-x:{(offset%3)*50}%;--logo-y:{(offset//3)*100}%"></span></div>'
+ if slug in covers:
+  cover,_=covers[slug]
+  art=f'<div class="art logo-art"><img alt="" src="/{cover}" style="width:100%;height:100%;object-fit:contain;position:absolute"></div>'
+ elif slug in accents:
   art=f'<div class="art logo-art"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:36%"><path fill="#{ink}" d="{path}"/><path fill="#{bg}" fill-rule="evenodd" d="{accents[slug]}"/></svg></div>'
  status='<small class=live>Live</small>' if url else '<small>In development</small>'
  partner_summary='<p class="partner-summary">9 approved retail affiliates, including Ashley Furniture &amp; TOV Furniture.</p>' if slug=='roomboards' else ''
@@ -106,7 +113,7 @@ for i,row in enumerate(items):
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
-(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Stem Isolation Lab, Website Audit Lab and client websites built by Tory Labs, an independent software studio in Minnesota.',f'''<div class=hero>
+(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Tory Studio Pro, Room Boards AI, Stem Isolation Lab and more apps and websites from Tory Labs, an independent Minnesota software studio.',f'''<div class=hero>
 <div class=orb aria-hidden=true><i></i><i></i><i></i></div>
 <section><h1>Apps and websites,<br><span>made in Minnesota.</span></h1>
 <p>Tory Labs is an independent software studio building tools for music, home design and the web.</p>
