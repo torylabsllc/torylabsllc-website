@@ -1,26 +1,36 @@
-const buttons=document.querySelectorAll('button')
-buttons.forEach((b,i)=>b.onclick=()=>{
- buttons.forEach(v=>v.setAttribute('aria-pressed',v===b))
- document.querySelectorAll('.card').forEach(c=>c.hidden=i>0&&+c.dataset.state!==2-i)
+const nav = document.querySelector('details')
+const narrow = matchMedia('(max-width:740px)')
+function layout(){nav.open = !narrow.matches}
+layout()
+narrow.addEventListener('change',layout)
+document.addEventListener('click', e => {
+  if(narrow.matches && !e.target.closest('summary')) nav.open=false
 })
-const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
-function render(){
- const w=canvas.clientWidth,h=canvas.clientHeight,m=w<=740,d=Math.min(2,devicePixelRatio)
- canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d)
- const W=m?w*1.35:w*.68,H=m?225:h,X=w-W,Y=h-H
- const fade=ctx.createLinearGradient(X,0,w,0)
- fade.addColorStop(0,'transparent');fade.addColorStop(.32,'#91fa4655');fade.addColorStop(.64,'#baff65');fade.addColorStop(1,'#80f72a99')
- ctx.fillStyle=fade
- for(let j=0;j<=92;j++){
- let v=j/92
- ctx.globalAlpha=.34+.66*Math.pow(Math.cos(v*5),2)
- ctx.beginPath()
- for(let i=0;i<=180;i++){
- let u=i/180,x=X+u*W,y=Y+H*(.53+.34*(v-.5)+.245*Math.sin(7.6*u+v*2.3-1.25)+.10*Math.cos(13*u-4*v)+.044*Math.sin(22*u+v*4))
- let r=(m?.87:1.35)*(.66+.38*Math.sin(u*10+v*4)**2)
- ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,6.29)
- }
- ctx.fill()
- }
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape' && narrow.matches && nav.open){
+    nav.open=false
+    nav.querySelector('summary').focus()
+  }
+})
+const filters = document.querySelectorAll('#projects button')
+filters.forEach((button,index)=>button.onclick=()=>{
+  filters.forEach(b=>b.setAttribute('aria-pressed',b===button))
+  document.querySelectorAll('.card').forEach(card=>card.hidden=index>0 && +card.dataset.state!==2-index)
+})
+const tunnel = document.querySelector('.tunnel')
+if(tunnel){
+  for(let i=0;i<26;i++){
+    const ring=document.createElement('i')
+    ring.style.cssText='transform:rotate('+i*9+'deg) scale('+Math.pow(.922,i)+');opacity:'+Math.sin((i+1)*Math.PI/28)
+    tunnel.append(ring)
+  }
+  const motion=matchMedia('(prefers-reduced-motion: reduce)')
+  function scroll(){
+    if(motion.matches)return
+    const y=scrollY
+    tunnel.style.transform='rotate('+y*.064+'deg)'
+    if(y<innerHeight*1.5)document.querySelector('.orb').style.translate='0 '+y*.24+'px'
+  }
+  addEventListener('scroll',scroll,{passive:true})
+  scroll()
 }
-render();window.addEventListener('resize',render)

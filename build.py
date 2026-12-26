@@ -39,7 +39,7 @@ def page(title,desc,body,slug=''):
 <link rel="canonical" href="{canonical}">
 <link rel="icon" sizes="96x96" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0a0b0c">
+<meta name="theme-color" content="#030306">
 <meta property="og:site_name" content="Tory Labs"><meta property="og:type" content="website">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{base}/tory-labs.png">
@@ -47,7 +47,9 @@ def page(title,desc,body,slug=''):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/style.css">{analytics}</head><body>
-<header><nav><a class=brand href="/">{logo}TORY LABS LLC</a><a href="/#projects">Projects</a><a class=contact href="{mail}">Get in touch</a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="mailto:t@roomboardsai.com">t@roomboardsai.com</a></footer></body></html>"""
+<header><nav><a class=brand href="/">{logo}Tory Labs</a>
+<details><summary aria-label="Navigation menu">Menu</summary><div class=menu><a href="/">Home</a><a href="/#studio">Studio</a><a href="/#projects">Portfolio</a><a href="/#contact">Contact</a></div></details>
+<a class=contact href="{mail}">Get in touch <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></nav></header><main>{body}</main><footer><span>© 2026 Tory Labs LLC</span><a href="mailto:t@roomboardsai.com">t@roomboardsai.com</a></footer><script src="/home.js"></script></body></html>"""
 partner_brands=["Ashley Furniture","TOV Furniture","ARIEL Bath","Decorbites","Balarugs","SICOTAS","Sleep Zone","Tribesigns","SUNJOY"]
 partner_section='<section class="partner-section"><h2>Retail affiliate partners</h2><p>Room Boards AI has approved affiliate relationships with these brands. Product selection varies by catalog and availability.</p><ul class="partner-grid">'+''.join('<li>'+html.escape(brand)+'</li>' for brand in partner_brands)+'</ul></section>'
 web_engine_examples = """
@@ -104,8 +106,16 @@ for i,row in enumerate(items):
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
-(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Stem Isolation Lab, Website Audit Lab and client websites built by Tory Labs, an independent software studio in Minnesota.',f'''<div class=hero><canvas aria-hidden=true></canvas><section><div class=meta>Independent software studio</div><h1>TORY LABS<b>.</b></h1><p>We’re a Minnesota studio building websites and apps for home design, music and online privacy.</p></section></div>
-<section id=projects><div class=bar><h2>Projects</h2><div role=group aria-label="Filter projects"><button aria-pressed=true>All</button><button aria-pressed=false>Live</button><button aria-pressed=false>In development</button></div></div><div class=grid>{cards}</div></section><script src="/home.js"></script>'''))
+(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Room Boards AI, Stem Isolation Lab, Website Audit Lab and client websites built by Tory Labs, an independent software studio in Minnesota.',f'''<div class=hero>
+<div class=orb aria-hidden=true><i></i><i></i><i></i></div>
+<section><h1>Apps and websites,<br><span>made in Minnesota.</span></h1>
+<p>Tory Labs is an independent software studio building tools for music, home design and the web.</p>
+<a class=cta href="#projects">Explore our work <span>→</span></a></section>
+<a href="#studio" class=down aria-label="Scroll to studio">↓</a></div>
+<section id=studio><div class=tunnel aria-hidden=true></div><div>
+<h2>Inside the lab</h2><p>We build our own apps and take on client projects. That can mean helping a musician isolate a drum track or giving a local painter a better way to book work.</p><a href="#contact">Start a project <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></div></section>
+<section id=projects><div class=bar><h2>Portfolio</h2><div role=group aria-label="Filter projects"><button aria-pressed=true>All</button><button aria-pressed=false>Live</button><button aria-pressed=false>In development</button></div></div><div class=grid>{cards}</div></section>
+<section id=contact><h2>What are you building?</h2><p>Tell us about your app or website.</p><a class=cta href="{mail}">torylabsllc@gmail.com <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 14L14 2M3 2H14V13"/></svg></a></section>'''))
 urls=[base+'/']+[base+'/'+row[0]+'/' for row in items]
 (D/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+url+'</loc></url>\n' for url in urls)+'</urlset>')
 (D/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n')
