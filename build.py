@@ -11,6 +11,7 @@ if measurement and not re.fullmatch(r'G-[A-Z0-9]{6,20}',measurement):
 analytics=f"""<script async src="https://www.googletagmanager.com/gtag/js?id={measurement}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','{measurement}',{{allow_google_signals:false,allow_ad_personalization_signals:false}});</script>""" if measurement else ''
 descriptions={
+'drum-kit':'Trending Sounds is a digital drum kit from Tory Labs with WAV samples for beat making.',
 'roomboards':'Explore Room Boards AI, a Tory Labs project for redesigning a room from a photo, choosing an interior style and discovering real furniture.',
 'furnishavenue':'Discover Furnish Avenue, a Tory Labs furniture marketplace for comparing home furnishings, lighting and decor across retailers.',
 'browser':'Discover the Tory Labs Private Browser project for separate browsing profiles and clearer connection privacy information.',
@@ -23,6 +24,8 @@ related_resources={
 'furnishavenue':'<p>Before you shop, explore <a href="https://furnishavenue.com/guides/">furniture buying guides from Furnish Avenue</a>.</p>'
 }
 covers={'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
+kit_download='https://torystudio.com/downloads/Tory-Labs-Drum-Kit.zip'
+kit_ready=False
 sprite_order=['roomboards','furnishavenue','browser','coverlab','web-engine','gifts']
 def page(title,desc,body,slug=''):
  image,alt=covers.get(slug,('tory-labs.png','Tory Labs, independent software studio in Minnesota'))
@@ -99,21 +102,31 @@ for i,row in enumerate(items):
  assert re.fullmatch('[a-z0-9-]+',slug)
  offset=sprite_order.index(slug) if slug in sprite_order else i
  art=f'<div class="art logo-art"><span aria-hidden="true" class="project-mark" style="--logo-x:{(offset%3)*50}%;--logo-y:{(offset//3)*100}%"></span></div>'
- if slug in covers:
+ if slug=='drum-kit':
+  url=kit_download if kit_ready else ''
+  if kit_ready:
+   detail='Download the ZIP, unpack the WAV samples and load them into your sampler or beat grid.'
+  pads=''.join(f'<rect x="{15+18*(j%4)}" y="{29+14*(j//4)}" width="15" height="11" rx="2.5" fill="{"#52ffce" if j in [0,6,9,11,12] else "#235866"}"/>' for j in range(16))
+  art=f'<div class="art logo-art" style="background:radial-gradient(ellipse,#0c4948,#03090f 72%)"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:42%"><rect x="8" y="9" width="84" height="81" rx="9" fill="#08181e" stroke="#b5fff1" stroke-width="2"/><path d="M16 19H48" stroke="#52ffce" stroke-width="4"/><g fill="#e1ffff"><circle cx="60" cy="19" r="3"/><circle cx="70" cy="19" r="3"/><circle cx="80" cy="19" r="3"/></g>{pads}</svg></div>'
+ elif slug in covers:
   cover,_=covers[slug]
   art=f'<div class="art logo-art"><img alt="" src="/{cover}" style="width:100%;height:100%;object-fit:contain;position:absolute"></div>'
  elif slug in accents:
   art=f'<div class="art logo-art"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:36%"><path fill="#{ink}" d="{path}"/><path fill="#{bg}" fill-rule="evenodd" d="{accents[slug]}"/></svg></div>'
  status='<small class=live>Live</small>' if url else '<small>In development</small>'
+ if slug=='drum-kit' and not kit_ready:
+  status='<small>Coming soon</small>'
  partner_summary='<p class="partner-summary">9 approved retail affiliates, including Ashley Furniture &amp; TOV Furniture.</p>' if slug=='roomboards' else ''
  cards+=f'<a class=card data-state="{int(bool(url))}" href="/{slug}/">{art}<div class=row><h3>{name}</h3>{status}</div><p>{brief}</p>{partner_summary}</a>'
  cta=f'<a class=cta href="{url}">Visit {name}</a>' if url else f'<a class=cta href="{mail}?subject={slug}">Ask about this project</a>'
+ if slug=='drum-kit':
+  cta=f'<a class=cta href="{kit_download}">Download drum kit (ZIP)</a>' if kit_ready else '<a class=cta href="https://torystudio.com/">Open Tory Studio Pro</a>'
  partners=partner_section if slug=='roomboards' else web_engine_examples if slug=='web-engine' else ''
  nxt=items[(i+1)%len(items)]
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
  (D/slug).mkdir(exist_ok=True)
  (D/slug/'index.html').write_text(page(name+' · '+kind+' | Tory Labs',descriptions.get(slug,brief),body,slug))
-(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Tory Studio Pro, Room Boards AI, Stem Isolation Lab and more apps and websites from Tory Labs, an independent Minnesota software studio.',f'''<div class=hero>
+(D/'index.html').write_text(page('Tory Labs | Independent Software Studio in Minnesota','Explore Tory Studio Pro, the Trending Sounds drum kit, Room Boards AI and Stem Isolation Lab from Tory Labs, an independent Minnesota software studio.',f'''<div class=hero>
 <div class=orb aria-hidden=true><i></i><i></i><i></i></div>
 <section><h1>Apps and websites,<br><span>made in Minnesota.</span></h1>
 <p>Tory Labs is an independent software studio building tools for music, home design and the web.</p>
