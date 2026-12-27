@@ -23,7 +23,10 @@ related_resources={
 'roomboards':'<p>Planning your next makeover? Explore practical <a href="https://roomboardsai.com/design-guides/">room design guides from Room Boards AI</a>.</p>',
 'furnishavenue':'<p>Before you shop, explore <a href="https://furnishavenue.com/guides/">furniture buying guides from Furnish Avenue</a>.</p>'
 }
-covers={'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
+covers={
+ 'drum-kit':('trending-sounds-vol-1.jpg','Tory Labs Trending Sounds Vol. 1 drum kit cover'),
+ 'roomboards':('roomboards-house.png','Room Boards AI green perspective house logo'),
+ 'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
 kit_download='https://torystudio.com/downloads/Tory-Labs-Drum-Kit.zip'
 kit_ready=True
 sprite_order=['roomboards','furnishavenue','browser','coverlab','web-engine','gifts']
@@ -38,6 +41,7 @@ def page(title,desc,body,slug=''):
   if url:
    info['about']={'@type':'Thing','name':html.unescape(name),'url':html.unescape(url)}
   graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Tory Labs','item':base+'/'},{'@type':'ListItem','position':2,'name':html.unescape(name),'item':canonical}]})
+ share_tags=f'<meta name="twitter:image" content="{base}/{image}"><meta name="twitter:image:alt" content="{alt}">' if slug in ('roomboards','drum-kit') else ''
  structured=json.dumps({'@context':'https://schema.org','@graph':graph}).replace('<',r'\u003c')
  return f"""<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -50,7 +54,7 @@ def page(title,desc,body,slug=''):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}"><meta property="og:image" content="{base}/{image}">
 <meta property="og:image:alt" content="{alt}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{share_tags}
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/style.css">{analytics}</head><body>
 <header><nav><a class=brand href="/">{logo}Tory Labs</a>
@@ -106,8 +110,10 @@ for i,row in enumerate(items):
   url=kit_download if kit_ready else ''
   if kit_ready:
    detail='Download 32 WAV samples (2.9 MB ZIP). Extract the files and drag an 808, drum hit or synth sound into your sampler.'
-  pads=''.join(f'<rect x="{15+18*(j%4)}" y="{29+14*(j//4)}" width="15" height="11" rx="2.5" fill="{"#52ffce" if j in [0,6,9,11,12] else "#235866"}"/>' for j in range(16))
-  art=f'<div class="art logo-art" style="background:radial-gradient(ellipse,#0c4948,#03090f 72%)"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:42%"><rect x="8" y="9" width="84" height="81" rx="9" fill="#08181e" stroke="#b5fff1" stroke-width="2"/><path d="M16 19H48" stroke="#52ffce" stroke-width="4"/><g fill="#e1ffff"><circle cx="60" cy="19" r="3"/><circle cx="70" cy="19" r="3"/><circle cx="80" cy="19" r="3"/></g>{pads}</svg></div>'
+ if slug in ('drum-kit','roomboards'):
+  cover,label=covers[slug]
+  bg,height=('#080f12',100) if slug=='drum-kit' else ('#eee5d9',84)
+  art=f'<div class="art logo-art" style="background:{bg}"><img src="/{cover}" alt="{label}" style="position:absolute;width:auto;height:{height}%;object-fit:contain;border-radius:{22 if slug=="roomboards" else 0}%" decoding="async"></div>'
  elif slug in covers:
   cover,_=covers[slug]
   art=f'<div class="art logo-art"><img alt="" src="/{cover}" style="width:100%;height:100%;object-fit:contain;position:absolute"></div>'
