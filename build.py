@@ -25,7 +25,7 @@ related_resources={
 }
 covers={'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
 kit_download='https://torystudio.com/downloads/Tory-Labs-Drum-Kit.zip'
-kit_ready=False
+kit_ready=True
 sprite_order=['roomboards','furnishavenue','browser','coverlab','web-engine','gifts']
 def page(title,desc,body,slug=''):
  image,alt=covers.get(slug,('tory-labs.png','Tory Labs, independent software studio in Minnesota'))
@@ -105,7 +105,7 @@ for i,row in enumerate(items):
  if slug=='drum-kit':
   url=kit_download if kit_ready else ''
   if kit_ready:
-   detail='Download the ZIP, unpack the WAV samples and load them into your sampler or beat grid.'
+   detail='Download 32 WAV samples (2.9 MB ZIP). Extract the files and drag an 808, drum hit or synth sound into your sampler.'
   pads=''.join(f'<rect x="{15+18*(j%4)}" y="{29+14*(j//4)}" width="15" height="11" rx="2.5" fill="{"#52ffce" if j in [0,6,9,11,12] else "#235866"}"/>' for j in range(16))
   art=f'<div class="art logo-art" style="background:radial-gradient(ellipse,#0c4948,#03090f 72%)"><svg aria-hidden="true" viewBox="0 0 100 100" style="width:42%"><rect x="8" y="9" width="84" height="81" rx="9" fill="#08181e" stroke="#b5fff1" stroke-width="2"/><path d="M16 19H48" stroke="#52ffce" stroke-width="4"/><g fill="#e1ffff"><circle cx="60" cy="19" r="3"/><circle cx="70" cy="19" r="3"/><circle cx="80" cy="19" r="3"/></g>{pads}</svg></div>'
  elif slug in covers:
