@@ -24,6 +24,7 @@ related_resources={
 'furnishavenue':'<p>Before you shop, explore <a href="https://furnishavenue.com/guides/">furniture buying guides from Furnish Avenue</a>.</p>'
 }
 covers={
+ 'systems-over-hype':('systems-over-hype.jpg','Systems Over Hype, the 2027 Technology Book from Tory Labs Press'),
  'drum-kit':('trending-sounds-vol-1.jpg','Tory Labs Trending Sounds Vol. 1 drum kit cover'),
  'roomboards':('roomboards-house.png','Room Boards AI green perspective house logo'),
  'tory-studio-pro':('tory-studio-pro.jpg','Tory Studio logo with a vinyl record')}
@@ -40,6 +41,8 @@ def page(title,desc,body,slug=''):
  if slug:
   if url:
    info['about']={'@type':'Thing','name':html.unescape(name),'url':html.unescape(url)}
+  if slug=='systems-over-hype':
+   info['about']={'@type':'Book','name':name,'url':canonical,'numberOfPages':64,'bookFormat':'https://schema.org/EBook','publisher':{'@id':org['@id']},'encoding':{'@type':'MediaObject','encodingFormat':'application/pdf','contentUrl':base+url}}
   graph.append({'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Tory Labs','item':base+'/'},{'@type':'ListItem','position':2,'name':html.unescape(name),'item':canonical}]})
  share_tags=f'<meta name="twitter:image" content="{base}/{image}"><meta name="twitter:image:alt" content="{alt}">' if slug in ('roomboards','drum-kit') else ''
  structured=json.dumps({'@context':'https://schema.org','@graph':graph}).replace('<',r'\u003c')
@@ -114,6 +117,9 @@ for i,row in enumerate(items):
   cover,label=covers[slug]
   bg,height=('#080f12',100) if slug=='drum-kit' else ('#eee5d9',84)
   art=f'<div class="art logo-art" style="background:{bg}"><img src="/{cover}" alt="{label}" style="position:absolute;width:auto;height:{height}%;object-fit:contain;border-radius:{22 if slug=="roomboards" else 0}%" decoding="async"></div>'
+ elif slug=='systems-over-hype':
+  cover,label=covers[slug]
+  art=f'<div class="art logo-art" style="background:radial-gradient(ellipse at 45% 45%,#133d59,#080e1d 70%)"><img src="/{cover}" alt="{label}" style="position:absolute;height:84%;width:auto;transform:perspective(950px) rotateY(-14deg) rotateZ(-5deg);box-shadow:1px 0 #ccc,4px 1px #9aa5bc,6px 2px #102038,12px 14px 24px #0009;outline:1px solid #ffffff25"></div>'
  elif slug in covers:
   cover,_=covers[slug]
   art=f'<div class="art logo-art"><img alt="" src="/{cover}" style="width:100%;height:100%;object-fit:contain;position:absolute"></div>'
@@ -127,6 +133,8 @@ for i,row in enumerate(items):
  cta=f'<a class=cta href="{url}">Visit {name}</a>' if url else f'<a class=cta href="{mail}?subject={slug}">Ask about this project</a>'
  if slug=='drum-kit':
   cta=f'<a class=cta href="{kit_download}">Download drum kit (ZIP)</a>' if kit_ready else '<a class=cta href="https://torystudio.com/">Open Tory Studio Pro</a>'
+ if slug=='systems-over-hype':
+  cta=f'<div style="display:flex;align-items:center;flex-wrap:wrap;gap:18px"><a class=cta href="{url}">Read the book</a><a href="{url}" download style="text-decoration:underline;text-underline-offset:4px">Download PDF</a></div><p style="font-size:14px;margin:16px 0 0">Tory Labs Press · 64 pages · 1.5 MB</p>'
  partners=partner_section if slug=='roomboards' else web_engine_examples if slug=='web-engine' else ''
  nxt=items[(i+1)%len(items)]
  body=f'<article><div><div class=meta>{kind} {status}</div><h1>{name}</h1><h2>{brief}</h2><p>{detail}</p>{related_resources.get(slug,'')}{cta}</div>{art}</article>{partners}<section class=links><a href="/#projects">All projects</a><a href="/{nxt[0]}/">Next project · {html.escape(nxt[1])}</a></section>'
